@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghost vs Sentinel: AI Security</title>
+    <title>Ghost vs Sentinel: Terminal Edition</title>
     <style>
         * {
             margin: 0;
@@ -23,7 +23,7 @@
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -170,6 +170,7 @@
             transition: all 0.3s;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
         
         .node.ghost {
@@ -218,6 +219,129 @@
             0% { opacity: 0.7; }
             50% { opacity: 1; }
             100% { opacity: 0.7; }
+        }
+        
+        .code-editor-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: #111122;
+            border: 1px solid #003300;
+            border-radius: 5px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.1);
+        }
+        
+        .code-editor {
+            flex: 1;
+            background-color: #0a0a1a;
+            border: 1px solid #003300;
+            border-radius: 3px;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            resize: none;
+            min-height: 200px;
+            margin-bottom: 10px;
+        }
+        
+        .code-toolbar {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .code-output {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #0a0a1a;
+            border: 1px solid #003300;
+            border-radius: 3px;
+            min-height: 80px;
+            font-size: 0.9rem;
+            overflow-y: auto;
+        }
+        
+        .terminal-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: #111122;
+            border: 1px solid #003300;
+            border-radius: 5px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.1);
+        }
+        
+        .terminal {
+            flex: 1;
+            background-color: #0a0a1a;
+            border: 1px solid #003300;
+            border-radius: 3px;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            overflow-y: auto;
+            min-height: 300px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .terminal-output {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+        
+        .terminal-input {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #003300;
+            padding-top: 10px;
+        }
+        
+        .terminal-prompt {
+            color: #00ff00;
+            margin-right: 10px;
+        }
+        
+        .terminal-command {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .terminal-line {
+            margin-bottom: 5px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .terminal-line.command {
+            color: #00ff00;
+        }
+        
+        .terminal-line.output {
+            color: #00cc00;
+        }
+        
+        .terminal-line.error {
+            color: #ff3300;
+        }
+        
+        .terminal-line.system {
+            color: #8888ff;
+        }
+        
+        .terminal-line.ai {
+            color: #ff9900;
+            font-weight: bold;
         }
         
         .game-log {
@@ -350,6 +474,21 @@
         .security-2 { background-color: #ff9900; }
         .security-3 { background-color: #ff3300; }
         
+        .code-examples {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #0a0a1a;
+            border-radius: 3px;
+        }
+        
+        .code-example {
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #111133;
+            border-left: 3px solid #00ff00;
+            font-size: 0.9rem;
+        }
+        
         @media (max-width: 768px) {
             .game-area {
                 flex-direction: column;
@@ -365,7 +504,7 @@
     <div class="container">
         <header>
             <h1>GHOST vs SENTINEL</h1>
-            <p class="subtitle">AI-Integrated Cyber Warfare Simulation</p>
+            <p class="subtitle">Terminal-Enhanced Cyber Warfare</p>
         </header>
         
         <div class="game-area">
@@ -391,6 +530,55 @@
                 
                 <div class="game-log" id="game-log">
                     <!-- Game events will be logged here -->
+                </div>
+            </div>
+            
+            <div class="code-editor-container">
+                <h2>CODE EDITOR</h2>
+                <div id="selected-node-info">Select a node to write code for it</div>
+                <textarea class="code-editor" id="code-editor" placeholder="Write your code here..."></textarea>
+                <div class="code-toolbar">
+                    <button class="btn" id="execute-code">Execute Code</button>
+                    <button class="btn" id="clear-code">Clear</button>
+                </div>
+                <div class="code-output" id="code-output">
+                    <!-- Code execution output will appear here -->
+                </div>
+                
+                <div class="code-examples">
+                    <h3>Code Examples:</h3>
+                    <div class="code-example">
+                        <strong>Ghost - Basic Attack:</strong><br>
+                        hack("bruteForce");<br>
+                        exploit("bufferOverflow");
+                    </div>
+                    <div class="code-example">
+                        <strong>Sentinel - Basic Defense:</strong><br>
+                        defend("firewall");<br>
+                        patch("vulnerability");
+                    </div>
+                </div>
+            </div>
+            
+            <div class="terminal-container">
+                <h2>SYSTEM TERMINAL</h2>
+                <div class="terminal">
+                    <div class="terminal-output" id="terminal-output">
+                        <!-- Terminal output will appear here -->
+                    </div>
+                    <div class="terminal-input">
+                        <span class="terminal-prompt" id="terminal-prompt">user@network:~$</span>
+                        <input type="text" class="terminal-command" id="terminal-command" autocomplete="off">
+                    </div>
+                </div>
+                <div class="code-examples">
+                    <h3>Terminal Commands:</h3>
+                    <div class="code-example">
+                        <strong>System Info:</strong> status, nodes, players, scan<br>
+                        <strong>Node Control:</strong> attack [node], defend [node], info [node]<br>
+                        <strong>Network:</strong> ping [node], trace [node], routes<br>
+                        <strong>Help:</strong> help, commands, about
+                    </div>
                 </div>
             </div>
         </div>
@@ -434,16 +622,12 @@
         
         <div class="instructions">
             <h2>HOW TO PLAY</h2>
-            <p><strong>Ghosts (Hackers):</strong> Your goal is to take control of network nodes. Click on neutral or enemy nodes to attempt to hack them.</p>
-            <p><strong>Sentinels (Defenders):</strong> Your goal is to protect network nodes. Click on nodes under attack to reinforce them.</p>
-            <p><strong>AI Security System:</strong> The AI learns from your actions and adapts its defense strategies:</p>
-            <ul>
-                <li>Nodes have security levels: <span class="security-level security-1"></span>Low, <span class="security-level security-2"></span>Medium, <span class="security-level security-3"></span>High</li>
-                <li>AI increases security on frequently attacked nodes</li>
-                <li>AI detects attack patterns and adapts defenses</li>
-                <li>AI deploys countermeasures against repeated tactics</li>
-            </ul>
-            <p><strong>Gameplay:</strong> The team with the most nodes controlled when time runs out wins. If no human players are available, AI bots will join automatically.</p>
+            <p><strong>Ghosts (Hackers):</strong> Write code to hack nodes or use terminal commands. Use functions like hack(), exploit(), and bypass().</p>
+            <p><strong>Sentinels (Defenders):</strong> Write code to defend nodes or use terminal commands. Use functions like defend(), patch(), and monitor().</p>
+            <p><strong>Code Execution:</strong> Select a node, write your code, and execute it. The effectiveness depends on your code quality and node security.</p>
+            <p><strong>Terminal:</strong> Use commands to get system info, control nodes, and monitor the network.</p>
+            <p><strong>AI Security System:</strong> The AI learns from your code patterns and adapts its defenses.</p>
+            <p><strong>Gameplay:</strong> The team with the most nodes controlled when time runs out wins.</p>
         </div>
     </div>
 
@@ -459,6 +643,9 @@
             gameActive: false,
             currentPlayer: null,
             playerRole: null,
+            selectedNode: null,
+            terminalHistory: [],
+            terminalHistoryIndex: -1,
             aiSystem: {
                 threatLevel: 'LOW',
                 adaptationRate: 25,
@@ -483,6 +670,14 @@
         const adaptationRate = document.getElementById('adaptation-rate');
         const patternRecognition = document.getElementById('pattern-recognition');
         const securityLayers = document.getElementById('security-layers');
+        const codeEditor = document.getElementById('code-editor');
+        const executeCodeBtn = document.getElementById('execute-code');
+        const clearCodeBtn = document.getElementById('clear-code');
+        const codeOutput = document.getElementById('code-output');
+        const selectedNodeInfo = document.getElementById('selected-node-info');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalCommand = document.getElementById('terminal-command');
+        const terminalPrompt = document.getElementById('terminal-prompt');
 
         // Initialize the game
         function initGame() {
@@ -490,6 +685,336 @@
             updatePlayerLists();
             updateAIStatus();
             startGame();
+            initializeTerminal();
+        }
+
+        // Initialize terminal
+        function initializeTerminal() {
+            terminalOutput.innerHTML = '';
+            addTerminalOutput('System terminal initialized.', 'system');
+            addTerminalOutput('Type "help" for available commands.', 'system');
+            addTerminalOutput('', 'output');
+            
+            // Focus on terminal input
+            terminalCommand.focus();
+            
+            // Set up terminal event listeners
+            terminalCommand.addEventListener('keydown', handleTerminalInput);
+        }
+
+        // Handle terminal input
+        function handleTerminalInput(e) {
+            if (e.key === 'Enter') {
+                const command = terminalCommand.value.trim();
+                if (command) {
+                    // Add to history
+                    gameState.terminalHistory.push(command);
+                    gameState.terminalHistoryIndex = gameState.terminalHistory.length;
+                    
+                    // Execute command
+                    executeTerminalCommand(command);
+                    
+                    // Clear input
+                    terminalCommand.value = '';
+                }
+            } else if (e.key === 'ArrowUp') {
+                // Navigate command history
+                e.preventDefault();
+                if (gameState.terminalHistory.length > 0) {
+                    if (gameState.terminalHistoryIndex > 0) {
+                        gameState.terminalHistoryIndex--;
+                    }
+                    terminalCommand.value = gameState.terminalHistory[gameState.terminalHistoryIndex] || '';
+                }
+            } else if (e.key === 'ArrowDown') {
+                // Navigate command history
+                e.preventDefault();
+                if (gameState.terminalHistoryIndex < gameState.terminalHistory.length - 1) {
+                    gameState.terminalHistoryIndex++;
+                    terminalCommand.value = gameState.terminalHistory[gameState.terminalHistoryIndex] || '';
+                } else {
+                    gameState.terminalHistoryIndex = gameState.terminalHistory.length;
+                    terminalCommand.value = '';
+                }
+            }
+        }
+
+        // Execute terminal command
+        function executeTerminalCommand(command) {
+            // Display the command
+            addTerminalOutput(`user@network:~$ ${command}`, 'command');
+            
+            // Parse and execute command
+            const parts = command.split(' ');
+            const cmd = parts[0].toLowerCase();
+            const args = parts.slice(1);
+            
+            switch(cmd) {
+                case 'help':
+                case 'commands':
+                    showHelp();
+                    break;
+                case 'status':
+                    showStatus();
+                    break;
+                case 'nodes':
+                    showNodes();
+                    break;
+                case 'players':
+                    showPlayers();
+                    break;
+                case 'scan':
+                    scanNetwork();
+                    break;
+                case 'attack':
+                    if (args.length > 0) {
+                        attackNode(parseInt(args[0]));
+                    } else {
+                        addTerminalOutput('Usage: attack [node_id]', 'error');
+                    }
+                    break;
+                case 'defend':
+                    if (args.length > 0) {
+                        defendNode(parseInt(args[0]));
+                    } else {
+                        addTerminalOutput('Usage: defend [node_id]', 'error');
+                    }
+                    break;
+                case 'info':
+                    if (args.length > 0) {
+                        showNodeInfo(parseInt(args[0]));
+                    } else {
+                        addTerminalOutput('Usage: info [node_id]', 'error');
+                    }
+                    break;
+                case 'ping':
+                    if (args.length > 0) {
+                        pingNode(parseInt(args[0]));
+                    } else {
+                        addTerminalOutput('Usage: ping [node_id]', 'error');
+                    }
+                    break;
+                case 'trace':
+                    if (args.length > 0) {
+                        traceNode(parseInt(args[0]));
+                    } else {
+                        addTerminalOutput('Usage: trace [node_id]', 'error');
+                    }
+                    break;
+                case 'routes':
+                    showRoutes();
+                    break;
+                case 'clear':
+                    terminalOutput.innerHTML = '';
+                    break;
+                case 'about':
+                    addTerminalOutput('Ghost vs Sentinel - Terminal Edition v1.0', 'system');
+                    addTerminalOutput('A cyber warfare simulation game', 'system');
+                    break;
+                default:
+                    addTerminalOutput(`Command not found: ${cmd}`, 'error');
+                    addTerminalOutput('Type "help" for available commands.', 'system');
+            }
+        }
+
+        // Terminal command functions
+        function showHelp() {
+            addTerminalOutput('Available commands:', 'system');
+            addTerminalOutput('  status          - Show game status', 'output');
+            addTerminalOutput('  nodes           - List all nodes', 'output');
+            addTerminalOutput('  players         - Show player information', 'output');
+            addTerminalOutput('  scan            - Scan network for vulnerabilities', 'output');
+            addTerminalOutput('  attack [node]   - Attack a specific node', 'output');
+            addTerminalOutput('  defend [node]   - Defend a specific node', 'output');
+            addTerminalOutput('  info [node]     - Show information about a node', 'output');
+            addTerminalOutput('  ping [node]     - Ping a node to check status', 'output');
+            addTerminalOutput('  trace [node]    - Trace route to a node', 'output');
+            addTerminalOutput('  routes          - Show network routes', 'output');
+            addTerminalOutput('  clear           - Clear terminal', 'output');
+            addTerminalOutput('  about           - About this game', 'output');
+            addTerminalOutput('  help            - Show this help message', 'output');
+        }
+
+        function showStatus() {
+            const ghostNodes = gameState.nodes.filter(node => node.owner === 'ghost').length;
+            const sentinelNodes = gameState.nodes.filter(node => node.owner === 'sentinel').length;
+            const neutralNodes = gameState.nodes.filter(node => node.owner === null).length;
+            
+            addTerminalOutput('Game Status:', 'system');
+            addTerminalOutput(`  Time remaining: ${formatTime(gameState.gameTime)}`, 'output');
+            addTerminalOutput(`  Ghost control: ${ghostNodes} nodes`, 'output');
+            addTerminalOutput(`  Sentinel control: ${sentinelNodes} nodes`, 'output');
+            addTerminalOutput(`  Neutral nodes: ${neutralNodes} nodes`, 'output');
+            addTerminalOutput(`  AI Threat Level: ${gameState.aiSystem.threatLevel}`, 'output');
+        }
+
+        function showNodes() {
+            addTerminalOutput('Network Nodes:', 'system');
+            gameState.nodes.forEach(node => {
+                let status = 'NEUTRAL';
+                if (node.owner === 'ghost') status = 'GHOST';
+                if (node.owner === 'sentinel') status = 'SENTINEL';
+                
+                addTerminalOutput(`  Node ${node.id}: ${status} (Sec: ${node.securityLevel}${node.isCore ? ', CORE' : ''})`, 'output');
+            });
+        }
+
+        function showPlayers() {
+            addTerminalOutput('Players:', 'system');
+            addTerminalOutput('  Ghosts:', 'output');
+            gameState.players.ghosts.forEach(player => {
+                addTerminalOutput(`    ${player.name} (${player.isBot ? 'AI' : 'Human'}) - Hacks: ${player.hacks || 0}`, 'output');
+            });
+            addTerminalOutput('  Sentinels:', 'output');
+            gameState.players.sentinels.forEach(player => {
+                addTerminalOutput(`    ${player.name} (${player.isBot ? 'AI' : 'Human'}) - Defends: ${player.defends || 0}`, 'output');
+            });
+        }
+
+        function scanNetwork() {
+            addTerminalOutput('Scanning network for vulnerabilities...', 'system');
+            
+            // Simulate scanning
+            setTimeout(() => {
+                const vulnerableNodes = gameState.nodes.filter(node => 
+                    node.securityLevel === 1 && node.owner !== 'sentinel'
+                );
+                
+                if (vulnerableNodes.length > 0) {
+                    addTerminalOutput(`Found ${vulnerableNodes.length} vulnerable nodes:`, 'output');
+                    vulnerableNodes.forEach(node => {
+                        addTerminalOutput(`  Node ${node.id} - Security Level: ${node.securityLevel}`, 'output');
+                    });
+                } else {
+                    addTerminalOutput('No vulnerable nodes found.', 'output');
+                }
+                
+                // AI detects scan
+                if (!gameState.playerRole || gameState.playerRole === 'ghost') {
+                    gameState.aiSystem.threatLevel = calculateThreatLevel();
+                    addTerminalOutput(`AI Security: Threat level increased to ${gameState.aiSystem.threatLevel}`, 'ai');
+                }
+            }, 1000);
+        }
+
+        function attackNode(nodeId) {
+            if (!gameState.playerRole || gameState.playerRole !== 'ghost') {
+                addTerminalOutput('Error: You must be a Ghost to attack nodes', 'error');
+                return;
+            }
+            
+            if (nodeId < 0 || nodeId >= gameState.nodes.length) {
+                addTerminalOutput(`Error: Node ${nodeId} does not exist`, 'error');
+                return;
+            }
+            
+            addTerminalOutput(`Initiating attack on node ${nodeId}...`, 'system');
+            
+            // Use a simple attack code
+            const player = gameState.players.ghosts.find(p => !p.isBot);
+            const attackCode = 'hack("bruteForce");\nexploit("vulnerability");';
+            
+            executeCode(attackCode, nodeId, 'ghost', player, false);
+            addTerminalOutput('Attack command executed via terminal', 'output');
+        }
+
+        function defendNode(nodeId) {
+            if (!gameState.playerRole || gameState.playerRole !== 'sentinel') {
+                addTerminalOutput('Error: You must be a Sentinel to defend nodes', 'error');
+                return;
+            }
+            
+            if (nodeId < 0 || nodeId >= gameState.nodes.length) {
+                addTerminalOutput(`Error: Node ${nodeId} does not exist`, 'error');
+                return;
+            }
+            
+            addTerminalOutput(`Initiating defense on node ${nodeId}...`, 'system');
+            
+            // Use a simple defense code
+            const player = gameState.players.sentinels.find(p => !p.isBot);
+            const defenseCode = 'defend("firewall");\nmonitor("activity");';
+            
+            executeCode(defenseCode, nodeId, 'sentinel', player, false);
+            addTerminalOutput('Defense command executed via terminal', 'output');
+        }
+
+        function showNodeInfo(nodeId) {
+            if (nodeId < 0 || nodeId >= gameState.nodes.length) {
+                addTerminalOutput(`Error: Node ${nodeId} does not exist`, 'error');
+                return;
+            }
+            
+            const node = gameState.nodes[nodeId];
+            let owner = 'Neutral';
+            if (node.owner === 'ghost') owner = 'Ghost';
+            if (node.owner === 'sentinel') owner = 'Sentinel';
+            
+            addTerminalOutput(`Node ${nodeId} Information:`, 'system');
+            addTerminalOutput(`  Owner: ${owner}`, 'output');
+            addTerminalOutput(`  Security Level: ${node.securityLevel}`, 'output');
+            addTerminalOutput(`  Core Node: ${node.isCore ? 'Yes' : 'No'}`, 'output');
+            addTerminalOutput(`  Attack Count: ${node.attackCount}`, 'output');
+        }
+
+        function pingNode(nodeId) {
+            if (nodeId < 0 || nodeId >= gameState.nodes.length) {
+                addTerminalOutput(`Error: Node ${nodeId} does not exist`, 'error');
+                return;
+            }
+            
+            addTerminalOutput(`Pinging node ${nodeId}...`, 'system');
+            
+            // Simulate ping with random response time
+            setTimeout(() => {
+                const responseTime = Math.floor(Math.random() * 100) + 10;
+                const node = gameState.nodes[nodeId];
+                let status = 'active';
+                
+                if (node.owner === 'ghost') status = 'ghost-controlled';
+                if (node.owner === 'sentinel') status = 'sentinel-protected';
+                
+                addTerminalOutput(`Reply from node ${nodeId}: time=${responseTime}ms status=${status}`, 'output');
+            }, 500);
+        }
+
+        function traceNode(nodeId) {
+            if (nodeId < 0 || nodeId >= gameState.nodes.length) {
+                addTerminalOutput(`Error: Node ${nodeId} does not exist`, 'error');
+                return;
+            }
+            
+            addTerminalOutput(`Tracing route to node ${nodeId}...`, 'system');
+            
+            // Simulate trace route
+            setTimeout(() => {
+                addTerminalOutput('1  router.core (10.0.0.1)  5ms', 'output');
+                addTerminalOutput('2  switch.zone-a (10.0.1.1)  12ms', 'output');
+                addTerminalOutput(`3  node.${nodeId} (10.0.${Math.floor(nodeId/10)}.${nodeId%10})  18ms`, 'output');
+                addTerminalOutput('Trace complete.', 'output');
+            }, 800);
+        }
+
+        function showRoutes() {
+            addTerminalOutput('Network Routing Table:', 'system');
+            addTerminalOutput('Destination        Gateway            Status', 'output');
+            addTerminalOutput('10.0.0.0/24        10.0.0.1           Active', 'output');
+            addTerminalOutput('10.0.1.0/24        10.0.1.1           Active', 'output');
+            addTerminalOutput('10.0.2.0/24        10.0.2.1           Active', 'output');
+        }
+
+        function addTerminalOutput(text, type) {
+            const line = document.createElement('div');
+            line.className = `terminal-line ${type}`;
+            line.textContent = text;
+            terminalOutput.appendChild(line);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
         }
 
         // Create network nodes
@@ -508,7 +1033,7 @@
                     node.textContent = 'CORE';
                 }
                 
-                node.addEventListener('click', () => handleNodeClick(i));
+                node.addEventListener('click', () => selectNode(i));
                 map.appendChild(node);
                 
                 // Initialize node with random security level
@@ -527,6 +1052,43 @@
                 // Add security level class
                 node.classList.add(`security-level-${securityLevel}`);
             }
+        }
+
+        // Select a node for code execution
+        function selectNode(nodeId) {
+            if (!gameState.gameActive || !gameState.playerRole) return;
+            
+            gameState.selectedNode = nodeId;
+            const node = gameState.nodes[nodeId];
+            
+            // Highlight selected node
+            document.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+            document.querySelector(`.node[data-id="${nodeId}"]`).classList.add('selected');
+            
+            // Update node info
+            let ownerText = 'Neutral';
+            if (node.owner === 'ghost') ownerText = 'Ghost Controlled';
+            if (node.owner === 'sentinel') ownerText = 'Sentinel Controlled';
+            
+            selectedNodeInfo.textContent = 
+                `Node ${nodeId} | ${ownerText} | Security Level: ${node.securityLevel}${node.isCore ? ' | CORE NODE' : ''}`;
+            
+            // Provide code template based on role and node status
+            if (gameState.playerRole === 'ghost') {
+                if (node.owner === 'ghost') {
+                    codeEditor.value = `// Strengthen your control over this node\nhack("reinforce");\nbypass("detection");`;
+                } else {
+                    codeEditor.value = `// Attack this node\nhack("bruteForce");\nexploit("vulnerability");`;
+                }
+            } else {
+                if (node.owner === 'sentinel') {
+                    codeEditor.value = `// Fortify this node's defenses\ndefend("firewall");\npatch("vulnerabilities");`;
+                } else {
+                    codeEditor.value = `// Secure this neutral node\ndefend("basic");\nmonitor("activity");`;
+                }
+            }
+            
+            codeOutput.textContent = 'Code ready for execution...';
         }
 
         // Update player lists in the UI
@@ -664,111 +1226,124 @@
                 }
             }
             
+            // AI writes and executes code
             const node = gameState.nodes[targetNodeId];
+            let aiCode = '';
             
-            // Only act if the node is not already owned by the AI's team (except for sentinel reinforcement)
-            if (node.owner !== role || role === 'sentinel') {
-                handleNodeAction(targetNodeId, role, true, player);
-            }
-        }
-
-        // Handle node click
-        function handleNodeClick(nodeId) {
-            if (!gameState.gameActive || !gameState.playerRole) return;
-            
-            const player = gameState.players[gameState.playerRole + 's']
-                .find(p => !p.isBot);
-                
-            handleNodeAction(nodeId, gameState.playerRole, false, player);
-        }
-
-        // Handle node action (attack/defend)
-        function handleNodeAction(nodeId, role, isBot, player) {
-            const node = gameState.nodes[nodeId];
-            const nodeElement = document.querySelector(`.node[data-id="${nodeId}"]`);
-            
-            // Update attack tracking for AI learning
             if (role === 'ghost') {
-                node.attackCount++;
-                node.lastAttackedBy = isBot ? 'AI' : 'Human';
-                
-                // Record attack pattern for AI learning
-                const patternKey = `${nodeId}-${Date.now() % 10}`; // Simplified pattern key
-                gameState.aiSystem.attackPatterns[patternKey] = 
-                    (gameState.aiSystem.attackPatterns[patternKey] || 0) + 1;
-            }
-            
-            // Calculate success probability based on security level
-            let successProbability = 0.5; // Base probability
-            
-            // Adjust based on security level
-            if (node.securityLevel === 1) {
-                successProbability = 0.7;
-            } else if (node.securityLevel === 2) {
-                successProbability = 0.5;
-            } else if (node.securityLevel === 3) {
-                successProbability = 0.3;
-            }
-            
-            // Adjust based on node type and current owner
-            if (node.owner === null) {
-                successProbability += 0.1; // Higher chance for neutral nodes
-            } else if (node.owner === role) {
-                successProbability += 0.3; // Very high chance to defend own nodes
-            } else if (node.isCore) {
-                successProbability -= 0.2; // Lower chance for core nodes
-            }
-            
-            // AI adaptation effect
-            successProbability -= (gameState.aiSystem.adaptationRate / 100) * 0.2;
-            
-            // Ensure probability is within bounds
-            successProbability = Math.max(0.1, Math.min(0.9, successProbability));
-            
-            // Determine if action is successful
-            const isSuccessful = Math.random() < successProbability;
-            
-            if (isSuccessful) {
-                // Change node ownership
-                const previousOwner = node.owner;
-                node.owner = role;
-                node.strength = 1;
-                
-                // Update UI
-                nodeElement.className = 'node';
-                nodeElement.classList.add(role);
-                nodeElement.classList.add(`security-level-${node.securityLevel}`);
-                if (node.isCore) nodeElement.classList.add('core');
-                
-                // Update player stats
-                if (role === 'ghost') {
-                    player.hacks = (player.hacks || 0) + 1;
+                if (node.owner === 'ghost') {
+                    aiCode = 'hack("reinforce");\nbypass("detection");';
                 } else {
-                    player.defends = (player.defends || 0) + 1;
-                }
-                
-                // Log event
-                const action = previousOwner === null ? 'captured' : 
-                              (previousOwner === role ? 'reinforced' : 'captured from ' + previousOwner);
-                const playerName = isBot ? player.name : 'You';
-                logEvent(role, `${playerName} ${action} node ${nodeId}${node.isCore ? ' (CORE)' : ''}`);
-                
-                // AI response to successful attack
-                if (role === 'ghost' && !isBot) {
-                    gameState.aiSystem.threatLevel = calculateThreatLevel();
-                    logEvent('ai', `Threat level increased to ${gameState.aiSystem.threatLevel}`);
+                    aiCode = 'hack("bruteForce");\nexploit("vulnerability");';
                 }
             } else {
-                // Log failed attempt
-                const playerName = isBot ? player.name : 'You';
-                logEvent(role, `${playerName} failed to ${node.owner === role ? 'reinforce' : 'capture'} node ${nodeId}`);
-                
-                // AI learns from failed attacks
-                if (role === 'ghost' && !isBot) {
-                    gameState.aiSystem.patternRecognition = 
-                        Math.min(100, gameState.aiSystem.patternRecognition + 2);
-                    updateAIStatus();
+                if (node.owner === 'sentinel') {
+                    aiCode = 'defend("firewall");\npatch("vulnerabilities");';
+                } else {
+                    aiCode = 'defend("basic");\nmonitor("activity");';
                 }
+            }
+            
+            executeCode(aiCode, targetNodeId, role, player, true);
+        }
+
+        // Execute code for a node
+        function executeCode(code, nodeId, role, player, isBot) {
+            if (!gameState.gameActive) return;
+            
+            const node = gameState.nodes[nodeId];
+            let success = false;
+            let output = '';
+            
+            // Parse and evaluate the code
+            try {
+                // Count valid commands
+                const validGhostCommands = ['hack', 'exploit', 'bypass', 'crack'];
+                const validSentinelCommands = ['defend', 'patch', 'monitor', 'block'];
+                
+                const lines = code.split('\n');
+                let validCommandCount = 0;
+                
+                lines.forEach(line => {
+                    if (role === 'ghost') {
+                        validGhostCommands.forEach(cmd => {
+                            if (line.includes(cmd + '(')) validCommandCount++;
+                        });
+                    } else {
+                        validSentinelCommands.forEach(cmd => {
+                            if (line.includes(cmd + '(')) validCommandCount++;
+                        });
+                    }
+                });
+                
+                // Calculate success based on commands and security level
+                let baseSuccess = validCommandCount * 0.2;
+                baseSuccess -= (node.securityLevel - 1) * 0.1;
+                
+                // AI adaptation effect
+                baseSuccess -= (gameState.aiSystem.adaptationRate / 100) * 0.2;
+                
+                // Ensure probability is within bounds
+                baseSuccess = Math.max(0.1, Math.min(0.9, baseSuccess));
+                
+                success = Math.random() < baseSuccess;
+                
+                // Generate output based on success
+                if (success) {
+                    output = `✓ Code executed successfully! ${validCommandCount} valid commands detected.`;
+                    
+                    // Change node ownership if successful attack/defense
+                    if (role === 'ghost' && node.owner !== 'ghost') {
+                        node.owner = 'ghost';
+                        player.hacks = (player.hacks || 0) + 1;
+                        
+                        // Update UI
+                        const nodeElement = document.querySelector(`.node[data-id="${nodeId}"]`);
+                        nodeElement.className = 'node ghost';
+                        nodeElement.classList.add(`security-level-${node.securityLevel}`);
+                        if (node.isCore) nodeElement.classList.add('core');
+                    } else if (role === 'sentinel' && node.owner !== 'sentinel') {
+                        node.owner = 'sentinel';
+                        player.defends = (player.defends || 0) + 1;
+                        
+                        // Update UI
+                        const nodeElement = document.querySelector(`.node[data-id="${nodeId}"]`);
+                        nodeElement.className = 'node sentinel';
+                        nodeElement.classList.add(`security-level-${node.securityLevel}`);
+                        if (node.isCore) nodeElement.classList.add('core');
+                    }
+                    
+                    // Log event
+                    const action = role === 'ghost' ? 'hacked' : 'secured';
+                    const playerName = isBot ? player.name : 'You';
+                    logEvent(role, `${playerName} ${action} node ${nodeId} with code execution${node.isCore ? ' (CORE)' : ''}`);
+                    
+                    // AI response to successful attack
+                    if (role === 'ghost' && !isBot) {
+                        gameState.aiSystem.threatLevel = calculateThreatLevel();
+                        logEvent('ai', `Threat level increased to ${gameState.aiSystem.threatLevel}`);
+                    }
+                } else {
+                    output = `✗ Code execution failed. Only ${validCommandCount} valid commands detected.`;
+                    
+                    // Log failed attempt
+                    const playerName = isBot ? player.name : 'You';
+                    logEvent(role, `${playerName} failed to ${role === 'ghost' ? 'hack' : 'secure'} node ${nodeId}`);
+                    
+                    // AI learns from failed attacks
+                    if (role === 'ghost' && !isBot) {
+                        gameState.aiSystem.patternRecognition = 
+                            Math.min(100, gameState.aiSystem.patternRecognition + 2);
+                        updateAIStatus();
+                    }
+                }
+            } catch (error) {
+                output = `Error: ${error.message}`;
+            }
+            
+            // Display output
+            if (!isBot) {
+                codeOutput.textContent = output;
             }
             
             // Update player lists to show new stats
@@ -819,6 +1394,9 @@
                     const nodeElement = document.querySelector(`.node[data-id="${randomNode.id}"]`);
                     nodeElement.className = nodeElement.className.replace(/security-level-\d/, '');
                     nodeElement.classList.add(`security-level-${randomNode.securityLevel}`);
+                    if (randomNode.owner === 'ghost') nodeElement.classList.add('ghost');
+                    if (randomNode.owner === 'sentinel') nodeElement.classList.add('sentinel');
+                    if (randomNode.isCore) nodeElement.classList.add('core');
                     
                     logEvent('ai', `AI upgraded security on node ${randomNode.id} to level ${randomNode.securityLevel}`);
                 }
@@ -847,6 +1425,11 @@
             logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
             gameLog.appendChild(logEntry);
             gameLog.scrollTop = gameLog.scrollHeight;
+            
+            // Also log to terminal if it's an important event
+            if (type === 'ai' || type === 'system') {
+                addTerminalOutput(message, type);
+            }
         }
 
         // End the game
@@ -890,6 +1473,12 @@
                 attackPatterns: {},
                 nodeVulnerabilities: {}
             };
+            gameState.selectedNode = null;
+            gameState.terminalHistory = [];
+            gameState.terminalHistoryIndex = -1;
+            codeEditor.value = '';
+            codeOutput.textContent = '';
+            selectedNodeInfo.textContent = 'Select a node to write code for it';
             
             // Keep human players, remove bots
             if (gameState.playerRole) {
@@ -919,6 +1508,8 @@
             updatePlayerLists();
             logEvent('system', 'You have joined the Ghost team.');
             logEvent('ai', 'AI detected new Ghost operative. Increasing surveillance...');
+            addTerminalOutput('Access granted to Ghost command protocols.', 'system');
+            terminalPrompt.textContent = 'ghost@network:~$';
         });
 
         // Join as Sentinel
@@ -936,6 +1527,27 @@
             updatePlayerLists();
             logEvent('system', 'You have joined the Sentinel team.');
             logEvent('ai', 'New Sentinel operative registered. Syncing defense protocols...');
+            addTerminalOutput('Access granted to Sentinel command protocols.', 'system');
+            terminalPrompt.textContent = 'sentinel@network:~$';
+        });
+
+        // Execute code button
+        executeCodeBtn.addEventListener('click', () => {
+            if (!gameState.gameActive || !gameState.playerRole || gameState.selectedNode === null) {
+                codeOutput.textContent = 'Error: Select a node and join a team first.';
+                return;
+            }
+            
+            const player = gameState.players[gameState.playerRole + 's']
+                .find(p => !p.isBot);
+                
+            executeCode(codeEditor.value, gameState.selectedNode, gameState.playerRole, player, false);
+        });
+
+        // Clear code button
+        clearCodeBtn.addEventListener('click', () => {
+            codeEditor.value = '';
+            codeOutput.textContent = 'Code cleared.';
         });
 
         // Initialize the game when page loads
